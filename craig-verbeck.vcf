@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Verbeck;Craig;;;
+FN:Craig Verbeck
+ORG:TrueBearing Journeys
+TITLE:Travel Advisor
+TEL;TYPE=CELL,VOICE:+14322878758
+item1.TEL:+529842136512
+item1.X-ABLabel:WhatsApp
+EMAIL;TYPE=WORK:craig@truebearingjourneys.com
+URL:https://truebearingjourneys.com
+NOTE:Family vacations\, all-inclusive resorts and cruises.
+END:VCARD
