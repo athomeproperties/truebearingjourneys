@@ -1,10 +1,27 @@
 (function(){
+  // Campaign tracking: remember utm_* tags for this visit and pass them to the contact form
+  var UK=['utm_source','utm_medium','utm_campaign'], UV={};
+  try{
+    var up=new URLSearchParams(location.search);
+    UK.forEach(function(k){
+      var v=up.get(k);
+      if(v){sessionStorage.setItem(k,v);} else {v=sessionStorage.getItem(k)||'';}
+      UV[k]=v;
+    });
+  }catch(e){}
+  function addUtm(){
+    var fs=document.querySelectorAll('form[action*="formsubmit.co"]');
+    for(var i=0;i<fs.length;i++){UK.forEach(function(k){
+      if(!UV[k]||fs[i].querySelector('input[name="'+k+'"]'))return;
+      var h=document.createElement('input');h.type='hidden';h.name=k;h.value=UV[k];fs[i].appendChild(h);
+    });}
+  }
   var KEY='tb_lang', cur=document.documentElement.getAttribute('data-lang')||'en';
   var stored=null; try{stored=localStorage.getItem(KEY);}catch(e){}
   // Language persistence: a visitor who chose ES/FR stays in that language
   if(cur==='en' && !document.documentElement.hasAttribute('data-noredir') && (stored==='es'||stored==='fr') && !/[?&]stay=1/.test(location.search)){
     var alt=document.querySelector('.lang a[data-lang="'+stored+'"]');
-    if(alt){location.replace(alt.getAttribute('href')+location.hash);return;}
+    if(alt){location.replace(alt.getAttribute('href')+location.search+location.hash);return;}
   }
   var links=document.querySelectorAll('.lang a[data-lang]');
   for(var i=0;i<links.length;i++){links[i].addEventListener('click',function(){try{localStorage.setItem(KEY,this.getAttribute('data-lang'));}catch(e){}});}
@@ -25,5 +42,6 @@
     lb.addEventListener('click',function(e){if(e.target===lb)hide();});
     document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(ix-1);if(e.key==='ArrowRight')show(ix+1);});
   }
+  addUtm();
   try{var q=new URLSearchParams(location.search).get('dest');var m=document.getElementById('msg');if(q&&m&&!m.value){m.value=q+': ';}}catch(e){}
 })();
